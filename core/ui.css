@@ -22,3 +22,6 @@
 .p-catalog-all .p-tile-dots{flex:none}
 @media(max-width:325px){.p-catalog.p-catalog-all{gap:8px}.p-catalog-all .p-tile{min-height:130px}}
 body[data-view="catalog"] #game,body[data-view="catalog"] #ui{touch-action:pan-y}
+/* Clear catalogue background, small build identifier for support. */
+body[data-view="catalog"] #game{background:#e9f5df}
+.web-version{display:block;font-size:10px;font-weight:650;color:#4b6853;margin-top:2px;line-height:1}
