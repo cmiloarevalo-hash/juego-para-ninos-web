@@ -5,3 +5,11 @@
 /* Browser and iPhone viewport */
 #game{height:100vh;height:100dvh;width:min(100vw,75dvh)}
 #ui{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+/* Persistent preschool navigation: same positions in every game. */
+.p-game-nav{display:grid;grid-template-columns:64px 64px minmax(0,1fr) 64px 64px;gap:6px;justify-content:initial}
+.p-game-nav .p-nav-spacer{min-width:0}
+.p-game-nav button:last-child{grid-column:5}
+.p-game-nav button:nth-child(4):not(:last-child){grid-column:4}
+.p-game-nav button:first-child{background:#26734c;color:white;border-color:#e2f4c9}
+.p-paused .p-game-nav{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;width:auto}
+@media(max-width:325px),(max-height:550px){.p-game-nav{grid-template-columns:54px 54px minmax(0,1fr) 54px 54px;gap:4px}.p-game-nav .p-small{width:54px;height:54px;min-height:54px}}
