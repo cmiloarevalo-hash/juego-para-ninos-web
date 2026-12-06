@@ -13,3 +13,12 @@
 .p-game-nav button:first-child{background:#26734c;color:white;border-color:#e2f4c9}
 .p-paused .p-game-nav{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;width:auto}
 @media(max-width:325px),(max-height:550px){.p-game-nav{grid-template-columns:54px 54px minmax(0,1fr) 54px 54px;gap:4px}.p-game-nav .p-small{width:54px;height:54px;min-height:54px}}
+/* v0.3.2: all ten games in a single vertically scrollable catalogue. */
+.p-catalog-scroll{width:100%;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;pointer-events:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:4px 4px 12px;scrollbar-width:thin}
+.p-catalog.p-catalog-all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start;min-height:auto;pointer-events:auto;touch-action:pan-y}
+.p-catalog-all .p-tile{min-height:146px;height:auto;aspect-ratio:1.02;touch-action:pan-y;flex:none;padding-bottom:7px}
+.p-catalog-all .p-tile svg{width:100%;flex:1;min-height:70px;pointer-events:none}
+.p-catalog-all .p-tile-label{font-size:clamp(13px,4vw,17px);padding:0 4px;min-height:2.2em;display:flex;align-items:center;justify-content:center}
+.p-catalog-all .p-tile-dots{flex:none}
+@media(max-width:325px){.p-catalog.p-catalog-all{gap:8px}.p-catalog-all .p-tile{min-height:130px}}
+body[data-view="catalog"] #game,body[data-view="catalog"] #ui{touch-action:pan-y}
