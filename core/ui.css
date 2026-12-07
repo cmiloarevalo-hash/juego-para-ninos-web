@@ -24,4 +24,14 @@
 body[data-view="catalog"] #game,body[data-view="catalog"] #ui{touch-action:pan-y}
 /* Clear catalogue background, small build identifier for support. */
 body[data-view="catalog"] #game{background:#e9f5df}
-.web-version{display:block;font-size:10px;font-weight:650;color:#4b6853;margin-top:2px;line-height:1}
+.web-version{display:block;font-size:10px;font-weight:650;color:#4b6853;margin-top:2px;line-height:1}/* 30-level map: large touch nodes, chapters, persistent play button. */
+body[data-view="map"] #game,body[data-view="map"] #ui{touch-action:pan-y}
+.p-level-scroll{width:100%;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;pointer-events:auto;-webkit-overflow-scrolling:touch;padding:4px 6px 10px}
+.p-level-groups{display:flex;flex-direction:column;gap:16px}
+.p-chapter{background:#fff8e8db;border:2px solid white;border-radius:24px;padding:12px 9px 15px}
+.p-chapter-title{font-size:19px;text-align:center;font-weight:900;color:#26734c;margin-bottom:10px}
+.p-chapter-count{font-size:13px;color:#926d28;margin-top:4px}
+.p-level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.p-level-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80px;aspect-ratio:1;border-radius:23px;padding:8px;border:3px solid #fff8e8;touch-action:pan-y;background:#ffd166;color:#52655a}
+.p-level-tile.done{background:#8ac86b}.p-level-tile.locked{background:#d4ded4;opacity:1;box-shadow:none}.p-level-tile .picon{width:36px;height:36px}.p-level-tile .p-level-star{width:57px;height:57px}.p-level-num{font-size:14px;color:#52655a}.p-dot.partial{background:#ebd59b;border-color:#b38b37}.p-chapter-reward{font-size:24px;color:#a66b18;text-align:center}
+@media(max-width:325px){.p-level-grid{gap:6px}.p-level-tile{min-height:66px;padding:4px}.p-level-tile .p-level-star{width:49px;height:49px}}

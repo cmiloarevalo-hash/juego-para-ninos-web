@@ -2,9 +2,9 @@
 const scene=document.querySelector('#scene'), land=document.querySelector('#land'), actors=document.querySelector('#actors'), fx=document.querySelector('#effects'), ui=document.querySelector('#ui');
 const games=CATALOG.games,levels=CATALOG.levels,STORE='copitoV2',initial={schemaVersion:2,completedLevelIds:[],lastPlayed:null,settings:{sfx:true,voice:false,reducedMotion:false,difficulty:'normal'}};
 let saved;try{saved=JSON.parse(localStorage.getItem(STORE))}catch(_){}
-let data={...initial,...(saved&&saved.schemaVersion===2?saved:{}),settings:{...initial.settings,...saved?.settings}};data.completedLevelIds=Array.isArray(data.completedLevelIds)?[...new Set(data.completedLevelIds.filter(id=>levels.some(l=>l.id===id&&l.status==='v0.2_planned')))]:[];
+let data={...initial,...(saved&&saved.schemaVersion===2?saved:{}),settings:{...initial.settings,...saved?.settings}};data.completedLevelIds=Array.isArray(data.completedLevelIds)?[...new Set(data.completedLevelIds.filter(id=>levels.some(l=>l.id===id&&l.status==='playable')))]:[];
 let prefs=data.settings,view='home',game=null,level=null,session=null,serial=0,ac=null,last=0,pressed=false;
-const byId=id=>levels.find(l=>l.id===id);const available=l=>l&&l.status==='v0.2_planned'&&(l.number===1||data.completedLevelIds.includes(l.gameId+'-L'+String(l.number-1).padStart(2,'0')));const done=g=>data.completedLevelIds.filter(id=>id.startsWith(g.id+'-')).length;
+const byId=id=>levels.find(l=>l.id===id);const available=l=>l&&l.status==='playable'&&(l.number===1||data.completedLevelIds.includes(l.gameId+'-L'+String(l.number-1).padStart(2,'0')));const done=g=>data.completedLevelIds.filter(id=>id.startsWith(g.id+'-')).length;
 function save(){try{localStorage.setItem(STORE,JSON.stringify(data))}catch(_){}}
 function tone(freq=600){if(!prefs.sfx)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(freq,ac.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.23,ac.currentTime+.12);g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.18);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.19)}catch(_){}}
 function active(){return view==='play'&&session&&!session.paused&&!session.finished}
